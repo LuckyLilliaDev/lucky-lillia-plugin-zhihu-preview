@@ -1,0 +1,83 @@
+{
+  "name": "@luckylillia-dev/plugin-zhihu-preview",
+  "version": "1.0.0",
+  "description": "Preview Zhihu questions, answers, and Zhuanlan articles as rendered screenshots",
+  "author": "LuckyLilliaDev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyLilliaDev/lucky-lillia-plugin-zhihu-preview.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets",
+    "lib",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "luckylillia-plugin",
+    "zhihu",
+    "preview"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "dev": "tsc -p . --watch",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "^1.0.0",
+    "@luckylillia-dev/plugin-sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@luckylillia-dev/plugin-puppeteer": "file:../lucky-lillia-plugin-puppeteer",
+    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@types/node": "^24.12.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "llbot": {
+    "title": {
+      "zh": "知乎预览",
+      "en": "Zhihu Preview"
+    },
+    "description": {
+      "zh": "自动识别知乎问题、回答与专栏链接，自动展开正文并去除弹窗干扰后截图回复。",
+      "en": "Automatically captures clean screenshots of Zhihu questions, answers, and Zhuanlan articles."
+    },
+    "category": "chat",
+    "icon": "assets/icon.svg",
+    "dependencies": {
+      "@luckylillia-dev/plugin-puppeteer": "^1.0.0"
+    },
+    "service": {
+      "required": [
+        "bots",
+        "commands",
+        "http",
+        "puppeteer"
+      ],
+      "optional": [
+        "tools"
+      ]
+    }
+  }
+}
