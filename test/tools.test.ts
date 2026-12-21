@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Service, type Context } from '@luckylillia-dev/plugin-sdk'
+import { Context, Service } from '@luckylillia-dev/plugin-sdk'
 import { createTestApp, type TestApp } from '@luckylillia-dev/plugin-sdk/testing'
 import type { Page } from '@luckylillia-dev/plugin-puppeteer'
 import * as plugin from '../src/index.js'
@@ -44,6 +44,8 @@ afterEach(async () => {
 
 async function setup(found = true) {
   app = await createTestApp()
+  const toolsKey = app.ctx[Context.isolate].tools
+  if (toolsKey) await app.ctx.reflect.store[toolsKey]?.ctx?.fiber?.dispose()
   const tools = new Map<string, any>()
   const pup = new FakePuppeteer(app.ctx, found)
   await app.ctx.plugin(plugin, { autoPreview: false })
@@ -54,7 +56,7 @@ async function setup(found = true) {
       return () => tools.delete(tool.name)
     }
   }
-  const fork = app.ctx.plugin(FakeTools)
+  const fork = app.ctx.use(FakeTools)
   await vi.waitFor(() => expect(tools.size).toBe(1))
   const run = (args: Record<string, unknown>) => tools.get('zhihu_read').execute(tools.get('zhihu_read').parameters(args))
   return { tools, pup, fork, run }

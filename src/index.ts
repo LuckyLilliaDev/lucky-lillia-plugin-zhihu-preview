@@ -9,7 +9,7 @@ import { captureZhihuTarget, createWarmState, detectZhihuTargets, type ZhihuTarg
 export { Config }
 export { detectZhihuTargets } from './zhihu.js'
 export const name = 'zhihu-preview'
-export const inject = ['bots', 'commands', 'http', 'puppeteer']
+export const inject = ['bots', 'commands', 'std:http', 'puppeteer']
 
 const MAX_HISTORY = 5000
 
